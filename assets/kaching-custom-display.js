@@ -916,7 +916,7 @@ if (!customElements.get('kaching-custom-display')) {
           <div class="kcd26-card__main">
             <div class="kcd26-card__left">
               <div class="kcd26-card__titlerow"><span class="kcd26-dot" aria-hidden="true"></span><span class="kcd26-card__title">${this.supplyTitle26(tier, dosage)}</span></div>
-              <div class="kcd26-card__qty">${qtyLine}</div>${perDay26}
+              <div class="kcd26-card__qty">${qtyLine}${perDay26}</div>
               ${!valid ? `<div class="kcd26-card__unavail">${validationMessage || this.i18n.unavailable}</div>` : ''}
             </div>
             <div class="kcd26-card__right">
