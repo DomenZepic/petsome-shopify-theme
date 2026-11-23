@@ -831,11 +831,21 @@ if (!customElements.get('kaching-custom-display')) {
         return;
       }
       if (!el) {
-        el = document.createElement('div');
+        el = document.createElement('p');
         el.className = 'kcd26-perday';
-        el.style.cssText = 'margin:4px 0 10px;text-align:right;font-size:1.3rem;line-height:1.3;opacity:.8;';
-        this.headerContainer.insertAdjacentElement('afterend', el);
+        el.style.cssText = 'margin:3px 0 0;text-align:right;font-size:1.45rem;font-weight:700;line-height:1.25;white-space:nowrap;color:rgb(var(--color-foreground));';
+        this.headerPriceCompare.insertAdjacentElement('afterend', el);
       }
+      // Leva in desna stran poravnani: naslov ob ceni, znacka ob ceni na dan
+      const left = this.headerTitle.parentElement;
+      const right = this.headerPriceCurrent.parentElement;
+      this.headerContainer.style.alignItems = 'stretch';
+      this.headerContainer.style.gap = '12px';
+      left.style.cssText = 'display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:6px;min-width:0;';
+      this.headerTitle.style.marginBottom = '0';
+      right.style.cssText = 'display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-start;gap:0;flex-shrink:0;';
+      this.headerPriceCurrent.style.margin = '0';
+      this.headerPriceCompare.style.margin = '0';
       const lang = (document.documentElement.lang || 'sl').split('-')[0].toLowerCase();
       const dayWord = { cs: '/den', sk: '/deň', it: '/giorno' }[lang] || '/dan';
       const before = this.__czSupply;
