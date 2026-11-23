@@ -833,19 +833,8 @@ if (!customElements.get('kaching-custom-display')) {
       if (!el) {
         el = document.createElement('p');
         el.className = 'kcd26-perday';
-        el.style.cssText = 'margin:3px 0 0;text-align:right;font-size:1.45rem;font-weight:700;line-height:1.25;white-space:nowrap;color:rgb(var(--color-foreground));';
         this.headerPriceCompare.insertAdjacentElement('afterend', el);
       }
-      // Leva in desna stran poravnani: naslov ob ceni, znacka ob ceni na dan
-      const left = this.headerTitle.parentElement;
-      const right = this.headerPriceCurrent.parentElement;
-      this.headerContainer.style.alignItems = 'stretch';
-      this.headerContainer.style.gap = '12px';
-      left.style.cssText = 'display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:6px;min-width:0;';
-      this.headerTitle.style.marginBottom = '0';
-      right.style.cssText = 'display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-start;gap:0;flex-shrink:0;';
-      this.headerPriceCurrent.style.margin = '0';
-      this.headerPriceCompare.style.margin = '0';
       const lang = (document.documentElement.lang || 'sl').split('-')[0].toLowerCase();
       const dayWord = { cs: '/den', sk: '/deň', it: '/giorno' }[lang] || '/dan';
       const before = this.__czSupply;
@@ -856,7 +845,7 @@ if (!customElements.get('kaching-custom-display')) {
       if (!document.getElementById('kcd26-perday-css')) {
         const css = document.createElement('style');
         css.id = 'kcd26-perday-css';
-        css.textContent = '@media (max-width:749px){.kcd26-perday__sup{display:none}}';
+        css.textContent = '.kcd26 [data-header-container]:not([hidden]){display:flex!important;flex-wrap:wrap;align-items:center;justify-content:flex-start;column-gap:8px;row-gap:4px;margin-bottom:12px}.kcd26 .kaching-custom-display__header-left,.kcd26 .kaching-custom-display__price-block{display:contents!important}.kcd26 [data-header-title]:not([hidden]){order:1;flex:0 0 100%;margin:0!important;font-size:1.9rem!important;font-weight:600!important;line-height:1.25!important;text-align:left}.kcd26 [data-header-price-current]{order:2;margin:0!important;font-size:2.4rem!important;font-weight:800!important;line-height:1.15!important}.kcd26 [data-header-price-compare]:not([hidden]){order:3;margin:0!important;font-size:1.4rem!important;line-height:1.2!important;opacity:.65}.kcd26 [data-savings-badge]:not([hidden]){order:4;margin:0!important;align-self:center}.kcd26 .kcd26-perday{order:5;flex:0 0 100%;margin:0!important;text-align:left;font-size:1.45rem;font-weight:500;line-height:1.3;color:rgb(var(--color-foreground));opacity:.8}';
         document.head.appendChild(css);
       }
       el.textContent = '';
