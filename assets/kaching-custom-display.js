@@ -853,7 +853,19 @@ if (!customElements.get('kaching-custom-display')) {
       const supply = this.supplyTitle26(selected.tier, selected.dosage);
       this.__czSupply = before;
       el.hidden = false;
-      el.textContent = `${supply} | ${this.formatMoney(selected.price / days)}${dayWord}`;
+      if (!document.getElementById('kcd26-perday-css')) {
+        const css = document.createElement('style');
+        css.id = 'kcd26-perday-css';
+        css.textContent = '@media (max-width:749px){.kcd26-perday__sup{display:none}}';
+        document.head.appendChild(css);
+      }
+      el.textContent = '';
+      const sup = document.createElement('span');
+      sup.className = 'kcd26-perday__sup';
+      sup.textContent = `${supply} | `;
+      const perDay = document.createElement('span');
+      perDay.textContent = `${this.formatMoney(selected.price / days)}${dayWord}`;
+      el.append(sup, perDay);
     }
 
     renderTiles26(tilesData) {
