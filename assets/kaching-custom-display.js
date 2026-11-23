@@ -877,6 +877,10 @@ if (!customElements.get('kaching-custom-display')) {
           ? `${czSup}${gifts.length ? ' + ' + L.gifts(gifts.length) : ''}`
           : `${qty}× ${this.productTitle}${gifts.length ? ' + ' + L.gifts(gifts.length) : ''}`;
 
+        const dayLang26 = (document.documentElement.lang || 'sl').split('-')[0].toLowerCase();
+        const dayWord26 = { cs: '/den', sk: '/deň', it: '/giorno' }[dayLang26] || '/dan';
+        const perDay26 = dosage && dosage.daysSupply && price ? `<div class="kcd26-card__perday" style="margin-top:2px;font-size:1.35rem;font-weight:600;line-height:1.3;color:rgb(var(--color-foreground));opacity:.75">${this.formatMoney(price / dosage.daysSupply)}${dayWord26}</div>` : '';
+
         const giftTiles = gifts
           .map((g) => {
             const img = g.image
@@ -912,7 +916,7 @@ if (!customElements.get('kaching-custom-display')) {
           <div class="kcd26-card__main">
             <div class="kcd26-card__left">
               <div class="kcd26-card__titlerow"><span class="kcd26-dot" aria-hidden="true"></span><span class="kcd26-card__title">${this.supplyTitle26(tier, dosage)}</span></div>
-              <div class="kcd26-card__qty">${qtyLine}</div>
+              <div class="kcd26-card__qty">${qtyLine}</div>${perDay26}
               ${!valid ? `<div class="kcd26-card__unavail">${validationMessage || this.i18n.unavailable}</div>` : ''}
             </div>
             <div class="kcd26-card__right">
