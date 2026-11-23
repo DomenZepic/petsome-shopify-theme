@@ -819,6 +819,31 @@ if (!customElements.get('kaching-custom-display')) {
         const pct = Math.round((1 - selected.price / selected.comparePrice) * 100);
         this.savingsBadgeText.textContent = `${L.save} ${this.formatMoney(selected.comparePrice - selected.price)} (−${pct} %)`;
       }
+      this.renderPerDay26(selected);
+    }
+
+    // 23. 11. 2026: pod ceno zaloga + cena na dan (po tezi psa), kot Coffee 2.0
+    renderPerDay26(selected) {
+      let el = this.querySelector('.kcd26-perday');
+      const days = selected && selected.dosage && selected.dosage.daysSupply;
+      if (!days || !selected.price) {
+        if (el) el.hidden = true;
+        return;
+      }
+      if (!el) {
+        el = document.createElement('div');
+        el.className = 'kcd26-perday';
+        el.style.cssText = 'margin:4px 0 10px;text-align:right;font-size:1.3rem;line-height:1.3;opacity:.8;';
+        this.headerContainer.insertAdjacentElement('afterend', el);
+      }
+      const lang = (document.documentElement.lang || 'sl').split('-')[0].toLowerCase();
+      const dayWord = { cs: '/den', sk: '/deň', it: '/giorno' }[lang] || '/dan';
+      const before = this.__czSupply;
+      this.__czSupply = true;
+      const supply = this.supplyTitle26(selected.tier, selected.dosage);
+      this.__czSupply = before;
+      el.hidden = false;
+      el.textContent = `${supply} | ${this.formatMoney(selected.price / days)}${dayWord}`;
     }
 
     renderTiles26(tilesData) {
