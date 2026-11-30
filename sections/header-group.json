@@ -96,7 +96,8 @@
             "desktop_layout": "horizontal",
             "mobile_layout": "horizontal"
           },
-          "blocks": {}
+          "blocks": {},
+          "disabled": true
         },
         "sections-21450414096679_fe1c8c67-b84c-4466-a515-70df3134c1c0-announcement-1": {
           "type": "announcement",
@@ -145,7 +146,8 @@
       },
       "custom_css": [
         "a {color: #ffffff; text-decoration: underline; text-underline-offset: 3px;}"
-      ]
+      ],
+      "disabled": true
     },
     "header": {
       "type": "header",
