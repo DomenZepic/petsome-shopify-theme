@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "general": {
     "password_page": {
@@ -474,5 +483,60 @@
       "copy_code_success": "Kod został skopiowany",
       "print_gift_card": "Drukuj"
     }
+  },
+  "gempages": {
+    "Carousel": {
+      "no_slider": "Brak slidera"
+    },
+    "CarouselV3": {
+      "no_slider": "Brak slidera"
+    },
+    "Newsletter": {
+      "err_msg_default": "Nie można wysłać e-maila. Spróbuj ponownie później.",
+      "success_msg_default": "Dziękujemy za subskrypcję"
+    },
+    "IconListV2": {
+      "icons_not_found": "Nie znaleziono ikon"
+    },
+    "IconList": {
+      "icons_not_found": "Nie znaleziono ikon"
+    },
+    "IconListHoz": {
+      "icons_not_found": "Nie znaleziono ikon"
+    },
+    "Product": {
+      "product_not_found": "Nie znaleziono produktu"
+    },
+    "ProductList": {
+      "product_not_found": "Nie znaleziono produktu!",
+      "no_products_found": "Nie znaleziono produktów!",
+      "no_related_products": "Brak powiązanych produktów!"
+    },
+    "ProductListV3": {
+      "product_not_found": "Nie znaleziono produktu!",
+      "no_products_found": "Nie znaleziono produktów!",
+      "no_related_products": "Brak powiązanych produktów!"
+    },
+    "ProductTitle": {
+      "product_not_found": "Nie znaleziono produktu"
+    },
+    "ProductVariants": {
+      "please_select": "Proszę wybrać opcję"
+    },
+    "StockCounter": {
+      "let_buy_now": "<mark>POSPIESZ SIĘ!</mark> KUP TERAZ"
+    },
+    "Breadcrumb": {
+      "home": "Strona główna"
+    }
+  },
+  "kaching_custom_display": {
+    "unavailable": "Niedostępne",
+    "savings_prefix": "Oszczędzasz {{ amount }}",
+    "dosage_supply": "{{ months }}-zapas na miesiąc ({{ amount }} {{ unit }})",
+    "dosage_unit_capsules": "kapsułek",
+    "dosage_unit_powder": "g",
+    "price_per_day": "{{ amount }} / dzień",
+    "gifts_heading_default": "🎁 Bezpłatne prezenty przy większym zakupie"
   }
 }
