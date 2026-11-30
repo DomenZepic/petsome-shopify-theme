@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "general": {
     "password_page": {
@@ -454,5 +463,60 @@
       "copy_code_success": "Code gekopieerd",
       "print_gift_card": "Afdrukken"
     }
+  },
+  "gempages": {
+    "Carousel": {
+      "no_slider": "Geen slider"
+    },
+    "CarouselV3": {
+      "no_slider": "Geen slider"
+    },
+    "Newsletter": {
+      "err_msg_default": "Kan e-mail niet verzenden. Probeer het later opnieuw.",
+      "success_msg_default": "Bedankt voor je inschrijving"
+    },
+    "IconListV2": {
+      "icons_not_found": "Pictogrammen niet gevonden"
+    },
+    "IconList": {
+      "icons_not_found": "Pictogrammen niet gevonden"
+    },
+    "IconListHoz": {
+      "icons_not_found": "Pictogrammen niet gevonden"
+    },
+    "Product": {
+      "product_not_found": "Product niet gevonden"
+    },
+    "ProductList": {
+      "product_not_found": "Product niet gevonden!",
+      "no_products_found": "Geen producten gevonden!",
+      "no_related_products": "Geen gerelateerde producten!"
+    },
+    "ProductListV3": {
+      "product_not_found": "Product niet gevonden!",
+      "no_products_found": "Geen producten gevonden!",
+      "no_related_products": "Geen gerelateerde producten!"
+    },
+    "ProductTitle": {
+      "product_not_found": "Product niet gevonden"
+    },
+    "ProductVariants": {
+      "please_select": "Selecteer een optie"
+    },
+    "StockCounter": {
+      "let_buy_now": "<mark>HAAST JE!</mark> KOOP NU"
+    },
+    "Breadcrumb": {
+      "home": "Home"
+    }
+  },
+  "kaching_custom_display": {
+    "unavailable": "Niet beschikbaar",
+    "savings_prefix": "Je bespaart {{ amount }}",
+    "dosage_supply": "{{ months }}-maandvoorraad ({{ amount }} {{ unit }})",
+    "dosage_unit_capsules": "capsules",
+    "dosage_unit_powder": "g",
+    "price_per_day": "{{ amount }} / dag",
+    "gifts_heading_default": "🎁 Gratis cadeaus bij een grotere aankoop"
   }
 }
