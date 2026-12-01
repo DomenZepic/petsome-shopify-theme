@@ -182,7 +182,10 @@
     "show_cart_note": false,
     "cart_drawer_collection": "",
     "continue_shopping_url": "shopify://collections/vsi-izdelki",
-    "bf_global": true,
+    "bf26_design": true,
+    "bf26_planned_gifts": true,
+    "bf26_handles": "floramix,mobimix,dentalmix",
+    "bf_global": false,
     "_shrine_token_injected": "2026-06-22T17:36:11.025Z",
     "cart_icon": "bag_2",
     "cart_progress_icon": "local_shipping",
@@ -857,11 +860,6 @@
         "disabled": false,
         "settings": {}
       },
-      "1301885682879150564": {
-        "type": "shopify://apps/ez-market-translate/blocks/image_market/25e62a6b-1a25-46e0-b9c2-a9c7b1a95a28",
-        "disabled": false,
-        "settings": {}
-      },
       "12007544985113008798": {
         "type": "shopify://apps/trueroas/blocks/trueroas_embed/019bb66d-cf11-7699-b405-0095159ab71a",
         "disabled": false,
@@ -925,10 +923,7 @@
         "disabled": false,
         "settings": {}
       }
-    },
-    "bf26_design": true,
-    "bf26_planned_gifts": true,
-    "bf26_handles": "floramix,mobimix,dentalmix"
+    }
   },
   "platform_customizations": {
     "custom_css": []
