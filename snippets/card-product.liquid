@@ -25,7 +25,9 @@
   assign _gk = 'gallery_' | append: request.locale.iso_code
   assign _lg = card_product.metafields.petsome[_gk].value
   if _lg != blank and _lg.size > 0
-    assign card_fm = _lg.first
+    for _m in _lg limit: 1
+      assign card_fm = _m
+    endfor
   endif
 -%}
 

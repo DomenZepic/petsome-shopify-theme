@@ -185,7 +185,9 @@
                   assign _gk = 'gallery_' | append: request.locale.iso_code
                   assign _lg = product_item.metafields.petsome[_gk].value
                   if _lg != blank and _lg.size > 0
-                    assign card_img = _lg.first.preview_image
+                    for _m in _lg limit: 1
+                      assign card_img = _m.preview_image
+                    endfor
                   endif
                 -%}
                 {%- if card_img != blank -%}
