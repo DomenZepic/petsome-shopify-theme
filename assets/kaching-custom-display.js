@@ -252,7 +252,9 @@ if (!customElements.get('kaching-custom-display')) {
           const pid = String(g.productGID).split('/').pop();
           const d = this.resolveGiftDisplay(g);
           const cz = window.Shopify && window.Shopify.currency && window.Shopify.currency.active === 'CZK';
-          return { id: g.id, title: String(d.title || '').trim(), image: d.image, icon: d.icon, comparePrice: null, order: pid === '15572777435461' ? 0 : 2 };
+          const EN_T = { '15572777435461': 'Portable foldable bowl', '16009059303749': 'DentalSticks' };
+          const ttl = lang === 'en' && EN_T[pid] ? EN_T[pid] : String(d.title || '').trim();
+          return { id: g.id, title: ttl, image: d.image, icon: d.icon, comparePrice: null, order: pid === '15572777435461' ? 0 : 2 };
         });
         list.sort((x, y) => x.order - y.order);
         return list;
