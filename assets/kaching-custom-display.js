@@ -961,13 +961,14 @@ if (!customElements.get('kaching-custom-display')) {
     // pokaze prejsnjo najnizjo ceno za TOCNO izbrani paket. Cene = pred BF (7. 11. 2026).
     updateOmnibusLine() {
       const LOWEST = {
+        // 1. 12. 2026: najnizje cene v zadnjih 30 dneh = BF (7. 11.-1. 12.). Velja do ~31. 12., potem nazaj na redne.
         EUR: {
-          floramix: { 1: 45.9, 2: 69.8, 4: 119.6 },
-          dentalmix: { 1: 45.9, 2: 69.8, 4: 119.6 },
-          mobimix: { 1: 45.9, 2: 79.8, 4: 119.6 },
+          floramix: { 1: 39.9, 2: 66.9, 4: 109.9 },
+          dentalmix: { 1: 39.9, 2: 66.9, 4: 109.9 },
+          mobimix: { 1: 39.9, 2: 69.9, 4: 109.9 },
         },
         CZK: {
-          floramix: { 1: 999, 2: 1598, 4: 2796 },
+          floramix: { 1: 890, 2: 1490, 4: 2590 },
         },
       };
       const cur = window.Shopify && window.Shopify.currency ? window.Shopify.currency.active : 'EUR';
