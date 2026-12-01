@@ -611,6 +611,24 @@
     cursor: pointer;
   }
 
+  /* 1. 12. 2026: 4x (best) vedno v barvi znamke kot oktobra - tudi brez daril v Kachingu */
+  .kaching-tile-wrapper--best {
+    background-color: var(--kaching-accent) !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.10);
+  }
+  .kaching-tile-wrapper--best .kaching-tile-wrapper__label {
+    background: linear-gradient(180deg, var(--kaching-accent) 0%, var(--kaching-accent-dark) 100%);
+    color: {{ block.settings.light_text_color }} !important;
+  }
+  .kaching-tile-wrapper--best .kaching-tile,
+  .kaching-tile-wrapper--best .kaching-tile__checklist,
+  .kaching-tile-wrapper--best .kaching-tile__gifts {
+    border-color: var(--kaching-accent);
+  }
+  .kaching-tile-wrapper--best .kaching-tile__checklist:last-child {
+    border-bottom: 2px solid var(--kaching-accent);
+    border-radius: 0 0 12px 12px;
+  }
   /* Izbrano stanje: seznam, darila in ploscica v ISTEM odtenku */
   .kaching-tile-wrapper:has(.kaching-tile--selected) .kaching-tile__checklist {
     border-color: var(--kaching-accent);
