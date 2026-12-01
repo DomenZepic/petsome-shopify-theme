@@ -179,12 +179,21 @@
             {%- endif -%}
             <div class="petsome-home-product" {{ block.shopify_attributes }}>
               <a href="{{ product_item.url }}" class="petsome-home-product__image-link" aria-label="{{ product_item.title | escape }}">
-                {%- if product_item.featured_image != blank -%}
+                {%- liquid
+                  # Petsome: slika po jeziku (petsome.gallery_<iso>), sicer featured_image
+                  assign card_img = product_item.featured_image
+                  assign _gk = 'gallery_' | append: request.locale.iso_code
+                  assign _lg = product_item.metafields.petsome[_gk].value
+                  if _lg != blank and _lg.size > 0
+                    assign card_img = _lg.first.preview_image
+                  endif
+                -%}
+                {%- if card_img != blank -%}
                   <img
-                    src="{{ product_item.featured_image | image_url: width: 800 }}"
-                    alt="{{ product_item.featured_image.alt | default: product_item.title | escape }}"
-                    width="{{ product_item.featured_image.width }}"
-                    height="{{ product_item.featured_image.height }}"
+                    src="{{ card_img | image_url: width: 800 }}"
+                    alt="{{ product_item.title | escape }}"
+                    width="{{ card_img.width }}"
+                    height="{{ card_img.height }}"
                     loading="lazy"
                   >
                 {%- endif -%}
