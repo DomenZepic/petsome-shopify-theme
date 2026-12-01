@@ -10,6 +10,18 @@
   Usage:
   {% render 'product-media-gallery', is_duplicate: true %}
 {% endcomment %}
+{%- liquid
+  # Petsome: galerija po jeziku (metafield petsome.gallery_<iso>, list.file_reference); sicer SLO galerija
+  assign _gk = 'gallery_' | append: request.locale.iso_code
+  assign _lg = product.metafields.petsome[_gk].value
+  assign gallery_localized = false
+  assign gallery_media = product.media
+  if _lg != blank and _lg.size > 0
+    assign gallery_media = _lg
+    assign gallery_localized = true
+  endif
+-%}
+
 
 {%- liquid
   if has_filtering
@@ -28,11 +40,11 @@
     assign hide_variants_enabled = true
   endif
   
-  if hide_variants_enabled and variant_images.size == product.media.size
+  if hide_variants_enabled and variant_images.size == gallery_media.size
     assign single_media_visible = true
   endif
 
-  assign media_count = product.media.size
+  assign media_count = gallery_media.size
   if hide_variants_enabled and media_count > 1 and variant_images.size > 0
     assign media_count = media_count | minus: variant_images.size | plus: 1
   endif
@@ -71,20 +83,20 @@
 
   assign desktop_thumbnails_position = section.settings.desktop_thumbnails_position | default: 'bottom'
   assign desktop_vertical_thumbnails = false
-  if product.media.size > 1 and desktop_thumbnails_position == 'left' or desktop_thumbnails_position == 'right'
+  if gallery_media.size > 1 and desktop_thumbnails_position == 'left' or desktop_thumbnails_position == 'right'
     assign desktop_vertical_thumbnails = true
   endif
 
   assign mobile_thumbnails_position = section.settings.mobile_thumbnails_position | default: 'bottom'
   assign mobile_vertical_thumbnails = false
-  if product.media.size > 1 and mobile_thumbnails_position == 'left' or mobile_thumbnails_position == 'right'
+  if gallery_media.size > 1 and mobile_thumbnails_position == 'left' or mobile_thumbnails_position == 'right'
     assign mobile_vertical_thumbnails = true
   endif
 -%}
 
 <media-gallery
   id="MediaGallery-{{ section.id }}{{ id_append }}"
-  class="media-gallery--desktop-thumbnails-{{ desktop_thumbnails_position }}{% if desktop_vertical_thumbnails %} media-gallery--desktop-thumbnails-vertical{% endif %} media-gallery--mobile-thumbnails-{{ mobile_thumbnails_position }}{% if mobile_vertical_thumbnails %} media-gallery--mobile-thumbnails-vertical{% endif %}{% if product.media.size < 2 %} media-gallery--single-media{% endif %}"
+  class="media-gallery--desktop-thumbnails-{{ desktop_thumbnails_position }}{% if desktop_vertical_thumbnails %} media-gallery--desktop-thumbnails-vertical{% endif %} media-gallery--mobile-thumbnails-{{ mobile_thumbnails_position }}{% if mobile_vertical_thumbnails %} media-gallery--mobile-thumbnails-vertical{% endif %}{% if gallery_media.size < 2 %} media-gallery--single-media{% endif %}"
   data-section="{{ section.id }}"
   {% if has_filtering %}
     data-filtering-option="{{ section.settings.variant_image_filtering }}"
@@ -108,7 +120,7 @@
       class="product__media-list contains-media grid grid--peek list-unstyled slider slider--mobile{% if section.settings.gallery_layout == 'thumbnail' or section.settings.gallery_layout == 'thumbnail_slider'%} gallery-slider--desktop{% endif %}{% if section.settings.enable_mobile_outher_spacing %} product__media-list--outer-spacing{% else %} product__media-list--no-outer-spacing{% endif %}"
       role="list"
     >
-      {%- if product.selected_or_first_available_variant.featured_media != null and section.settings.display_variant_image_first -%}
+      {%- if product.selected_or_first_available_variant.featured_media != null and section.settings.display_variant_image_first and gallery_localized == false -%}
         {% liquid
           assign featured_media = product.selected_or_first_available_variant.featured_media
           assign media_position = 1
@@ -128,7 +140,7 @@
           {% render 'product-thumbnail', media: featured_media, media_count: media_count, position: media_position, desktop_layout: section.settings.gallery_layout, mobile_layout: section.settings.mobile_thumbnails, loop: section.settings.enable_video_looping, modal_id: section.id, xr_button: true, media_width: media_width, media_fit: section.settings.media_fit, constrain_to_viewport: section.settings.constrain_to_viewport, lazy_load: false %}
         </li>
       {%- endif -%}
-      {%- for media in product.media -%}
+      {%- for media in gallery_media -%}
         {%- if media.id != product.selected_or_first_available_variant.featured_media.id or section.settings.display_variant_image_first == false -%}
           {%- liquid
             assign media_position = media_position | default: 0 | plus: 1
@@ -179,7 +191,7 @@
                 assign hidden_class = ''
                 if has_filtering
                   assign current_index = i | minus: 1
-                  assign current_media = product.media[current_index]
+                  assign current_media = gallery_media[current_index]
                   if current_media.alt != option_filter and current_media.alt != 'always_display'
                     assign hidden_class = ' hidden'
                   endif
@@ -256,7 +268,7 @@
           calc((100vw - 8rem) / 3)
         {%- endcapture -%}
 
-        {%- if featured_media != null and section.settings.display_variant_image_first -%}
+        {%- if featured_media != null and section.settings.display_variant_image_first and gallery_localized == false -%}
           {%- liquid
             capture media_index
               if featured_media.media_type == 'model'
@@ -305,7 +317,7 @@
             </button>
           </li>
         {%- endif -%}
-        {%- for media in product.media -%}
+        {%- for media in gallery_media -%}
           {%- if media.id != product.selected_or_first_available_variant.featured_media.id or section.settings.display_variant_image_first == false -%}
             {%- liquid
               capture media_index

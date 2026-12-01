@@ -8,6 +8,18 @@
   Usage:
   {% render 'product-media-modal' %}
 {% endcomment %}
+{%- liquid
+  # Petsome: galerija po jeziku (metafield petsome.gallery_<iso>, list.file_reference); sicer SLO galerija
+  assign _gk = 'gallery_' | append: request.locale.iso_code
+  assign _lg = product.metafields.petsome[_gk].value
+  assign gallery_localized = false
+  assign gallery_media = product.media
+  if _lg != blank and _lg.size > 0
+    assign gallery_media = _lg
+    assign gallery_localized = true
+  endif
+-%}
+
 
 <product-modal id="ProductModal-{{ section.id }}" class="product-media-modal media-modal">
   <div
@@ -33,13 +45,13 @@
       tabindex="0"
     >
       {%- liquid
-        if product.selected_or_first_available_variant.featured_media != null
+        if product.selected_or_first_available_variant.featured_media != null and gallery_localized == false
           assign media = product.selected_or_first_available_variant.featured_media
           render 'product-media', media: media, loop: section.settings.enable_video_looping, variant_image: section.settings.hide_variants
         endif
       -%}
 
-      {%- for media in product.media -%}
+      {%- for media in gallery_media -%}
         {%- liquid
           if section.settings.hide_variants and variant_images contains media.src or variant_images contains media.id
             assign variant_image = true
