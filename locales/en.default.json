@@ -115,12 +115,12 @@
   },
   "kaching_custom_display": {
     "unavailable": "Unavailable",
-    "savings_prefix": "Prihraniš {{ amount }}",
-    "dosage_supply": "{{ months }}-mesečna zaloga ({{ amount }} {{ unit }})",
-    "dosage_unit_capsules": "kapsul",
+    "savings_prefix": "Save {{ amount }}",
+    "dosage_supply": "{{ months }}-month supply ({{ amount }} {{ unit }})",
+    "dosage_unit_capsules": "capsules",
     "dosage_unit_powder": "g",
-    "price_per_day": "{{ amount }} / dan",
-    "gifts_heading_default": "🎁 Brezplačna darila ob večjem nakupu"
+    "price_per_day": "{{ amount }} / day",
+    "gifts_heading_default": "🎁 Free gifts with larger orders"
   },
   "products": {
     "product": {
