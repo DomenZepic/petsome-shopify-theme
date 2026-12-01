@@ -625,6 +625,11 @@
   .kaching-tile-wrapper--best .kaching-tile__gifts {
     border-color: var(--kaching-accent);
   }
+  .kaching-tile-wrapper--best .kaching-tile:has(+ .kaching-tile__checklist) {
+    border-bottom: 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
   .kaching-tile-wrapper--best .kaching-tile__checklist:last-child {
     border-bottom: 2px solid var(--kaching-accent);
     border-radius: 0 0 12px 12px;
