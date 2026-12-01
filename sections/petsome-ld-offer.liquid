@@ -535,6 +535,12 @@
     {%- else -%}
       {%- liquid
         assign gallery_media = offer_product.media | where: 'media_type', 'image'
+        # Petsome: galerija po jeziku (petsome.gallery_<iso>)
+        assign _gk = 'gallery_' | append: request.locale.iso_code
+        assign _lg = offer_product.metafields.petsome[_gk].value
+        if _lg != blank and _lg.size > 0
+          assign gallery_media = _lg
+        endif
         if section.settings.show_gallery == false
           assign gallery_media = empty
         endif
