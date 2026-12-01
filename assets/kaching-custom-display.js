@@ -237,8 +237,25 @@ if (!customElements.get('kaching-custom-display')) {
       this.giftsTitle = null;
       this.hideLockedGifts = false;
 
-      if (!settings || !settings.progressiveGiftsEnabled || !settings.progressiveGifts) {
-        return [];
+      if (!settings) return [];
+      if (!settings.progressiveGiftsEnabled || !settings.progressiveGifts) {
+        // 1. 12. 2026: brez Progressive gifts vzemi darila, ki so v Kachingu nastavljena na najvecjem paketu (4x).
+        const bars = Array.isArray(settings.dealBars) ? settings.dealBars : [];
+        if (!bars.length) return [];
+        const hero = bars.reduce((m, b) => ((b.quantity || 0) > (m.quantity || 0) ? b : m), bars[0]);
+        const raw = (hero.freeGifts || []).filter((g) => g.giftType === 'shipping' || g.productGID);
+        const lang = (document.documentElement.lang || 'sl').split('-')[0].toLowerCase();
+        const SHIP = { sl: 'Brezplačna dostava', hr: 'Besplatna dostava', cs: 'Doprava zdarma', it: 'Spedizione gratuita', pl: 'Darmowa dostawa', nl: 'Gratis verzending', en: 'Free shipping', sk: 'Doprava zdarma' };
+        const VAL = { '15572777435461': 9.0, '16009059303749': 14.9 };
+        const list = raw.map((g) => {
+          if (g.giftType === 'shipping') return { id: g.id, title: SHIP[lang] || SHIP.sl, image: null, icon: 'local_shipping', comparePrice: null, order: 1 };
+          const pid = String(g.productGID).split('/').pop();
+          const d = this.resolveGiftDisplay(g);
+          const cz = window.Shopify && window.Shopify.currency && window.Shopify.currency.active === 'CZK';
+          return { id: g.id, title: String(d.title || '').trim(), image: d.image, icon: d.icon, comparePrice: null, order: pid === '15572777435461' ? 0 : 2 };
+        });
+        list.sort((x, y) => x.order - y.order);
+        return list;
       }
 
       this.giftsTitle = settings.progressiveGifts.title || null;
