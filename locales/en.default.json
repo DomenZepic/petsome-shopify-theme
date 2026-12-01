@@ -114,7 +114,7 @@
     "collection_title": "Ime vaše kolekcije"
   },
   "kaching_custom_display": {
-    "unavailable": "Ni na voljo",
+    "unavailable": "Unavailable",
     "savings_prefix": "Prihraniš {{ amount }}",
     "dosage_supply": "{{ months }}-mesečna zaloga ({{ amount }} {{ unit }})",
     "dosage_unit_capsules": "kapsul",
