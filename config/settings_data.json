@@ -182,7 +182,7 @@
     "show_cart_note": false,
     "cart_drawer_collection": "",
     "continue_shopping_url": "shopify://collections/vsi-izdelki",
-    "bf26_design": true,
+    "bf26_design": false,
     "bf26_planned_gifts": true,
     "bf26_handles": "floramix,mobimix,dentalmix",
     "bf_global": false,
