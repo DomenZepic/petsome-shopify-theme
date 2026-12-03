@@ -1,4 +1,4 @@
-{% liquid
+k{% liquid
   assign is_quantity = false
   if block.settings.goal_type == 'quantity'
     assign is_quantity = true
@@ -17,6 +17,9 @@
     case cart.currency.iso_code
       when 'CZK'
         assign goal = goal | times: 25
+      when 'PLN'
+        # 3. 12. 2026: 80 EUR pretvorjeno v PLN po tecaju trga (~4,52) = ~362 zl
+        assign goal = goal | times: 4.52
     endcase
   endunless
   assign goal_progress = goal_max_reference | divided_by: goal | times: 100.0
