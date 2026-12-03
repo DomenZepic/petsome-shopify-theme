@@ -533,7 +533,7 @@
   "kaching_custom_display": {
     "unavailable": "Niedostępne",
     "savings_prefix": "Oszczędzasz {{ amount }}",
-    "dosage_supply": "{{ months }}-zapas na miesiąc ({{ amount }} {{ unit }})",
+    "dosage_supply": "Zapas na {{ months }} mies. ({{ amount }} {{ unit }})",
     "dosage_unit_capsules": "kapsułek",
     "dosage_unit_powder": "g",
     "price_per_day": "{{ amount }} / dzień",
