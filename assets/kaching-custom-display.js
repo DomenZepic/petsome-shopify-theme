@@ -139,14 +139,25 @@ if (!customElements.get('kaching-custom-display')) {
         }
       };
       // Kaching embeds every deal for the product on every market's page
-      // (each with marketId / excludedMarketIds). Only on the Czech market
-      // pick the deal bound to it; everywhere else keep the first one.
-      const CZECH_MARKET_ID = 103847461189;
-      if (Number(this.dataset.marketId) === CZECH_MARKET_ID) {
-        const czech = settingsEls
-          .map(parse)
-          .find((settings) => settings && Number(settings.marketId) === CZECH_MARKET_ID);
-        if (czech) return czech;
+      // (each with marketId / excludedMarketIds). On the markets listed
+      // below pick the deal bound to that market (or the deal id written in
+      // the map); everywhere else (SLO, HR, ...) keep the first one.
+      // 3. 12. 2026: razsirjeno s CZ na PL in NL. CZ obnasanje nespremenjeno.
+      const MARKET_DEALS = {
+        '103847461189': '', // CZ - deal z marketId = CZ (kot doslej)
+        '103963623749': '', // PL - vpisi deal id, ko ga user ustvari
+        '121590055237': ''  // NL - vpisi deal id, ko ga user ustvari
+      };
+      const currentMarket = String(this.dataset.marketId || '');
+      if (Object.prototype.hasOwnProperty.call(MARKET_DEALS, currentMarket)) {
+        const all = settingsEls.map(parse).filter(Boolean);
+        const wantedId = MARKET_DEALS[currentMarket];
+        const byId = wantedId
+          ? all.find((settings) => settings.id === wantedId || settings.nanoId === wantedId)
+          : null;
+        if (byId) return byId;
+        const byMarket = all.find((settings) => String(settings.marketId) === currentMarket);
+        if (byMarket) return byMarket;
       }
       return parse(settingsEls[0]);
     }
