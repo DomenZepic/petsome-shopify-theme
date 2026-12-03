@@ -19,6 +19,7 @@
     },
     "offer_bar": {
       "type": "petsome-ld-offer-bar",
+      "disabled": true,
       "settings": {
         "headline": "Black Friday: do −57 %",
         "subline": "+ 2 gratis darili 🎁",
@@ -85,14 +86,14 @@
         "avatar_2": "shopify://shop_images/FloraMix_card_tacke.jpg",
         "avatar_3": "shopify://shop_images/FloraMix_card_dlaka.jpg",
         "show_badge_stars": true,
-        "rating_text": "3.500+ lastnikov psov",
+        "rating_text": "10.000+ zadovoljnih lastnikov",
         "heading": "<p>6 razlogov, zakaj lastniki psov izberejo FloraMix za mirnejšo kožo, urejeno prebavo in manj praskanja.</p>",
         "subline": "<p>FloraMix ne pomirja kože od zunaj, ampak podpira črevesje, imunski odziv in kožo hkrati — vse tri fronte, ne samo prve. 15 aktivnih sestavin, vse količine napisane na lončku. Prav zdaj po znižani ceni.</p>",
         "image": "shopify://shop_images/hf_20260902_140808_ea3b9085-876b-4cd3-9428-ecddd7080d93.png",
         "cta_label": "NAROČI ZDAJ",
         "cta_url": "#offer",
         "guarantee_text": "90-dnevna garancija vračila denarja",
-        "proof_text": "3.500+ lastnikov psov · Razvito v Sloveniji, izdelano v EU",
+        "proof_text": "10.000+ zadovoljnih lastnikov · 400.000+ dnevnih odmerkov · Razvito v Sloveniji, izdelano v EU",
         "show_gifts": true,
         "gifts_heading": "BREZPLAČNA DARILA PRI EKSKLUZIVNI PONUDBI!",
         "gift_badge_label": "GRATIS",
@@ -207,8 +208,8 @@
           "type": "reason",
           "settings": {
             "tag": "6. razlog",
-            "title": "Obožuje ga 4000+ lastnikov psov, podpirajo ga strokovnjaki.",
-            "text": "<p>Od prvih uporabnikov do dolgoletnih strank je FloraMix postal del vsakodnevne rutine tisočih lastnikov psov. Z več kot 4.000 zadovoljnimi psi in številnimi odličnimi ocenami je postal preprosta izbira za podporo črevesju, odpornosti in koži. Odmerjanje prilgojeno teži psa, potreseš po obroku — brez tablet, brez skrivanja v siru in brez pregovarjanja. Okus, ki ga psi brez problema sprejmejo kot del obroka, pri izbirčnih pa ga potreseš po mokri hrani in premešaš.</p>",
+            "title": "Obožuje ga 10.000+ zadovoljnih lastnikov — že 400.000+ dnevnih odmerkov.",
+            "text": "<p>Od prvih uporabnikov do dolgoletnih strank je FloraMix postal del vsakodnevne rutine tisočih lastnikov psov. Z več kot 10.000 zadovoljnimi lastniki, 400.000+ dnevnimi odmerki in številnimi odličnimi ocenami je postal preprosta izbira za podporo črevesju, odpornosti in koži. Odmerjanje prilgojeno teži psa, potreseš po obroku — brez tablet, brez skrivanja v siru in brez pregovarjanja. Okus, ki ga psi brez problema sprejmejo kot del obroka, pri izbirčnih pa ga potreseš po mokri hrani in premešaš.</p>",
             "image": "shopify://shop_images/hf_20260831_222710_521da732-73f5-4bb0-8d27-6306eac6c48b.png"
           }
         }
@@ -372,7 +373,7 @@
         "show_payment_icons": true,
         "payments_label": "Varno plačevanje z:",
         "disclaimer_text": "<p>*Prve spremembe pri prebavi lastniki pogosto opazijo v 1–2 tednih. Za najboljše rezultate priporočamo 2–3 mesece redne uporabe.</p>",
-        "rating_label": "3.500+ zadovoljnih lastnikov",
+        "rating_label": "10.000+ zadovoljnih lastnikov",
         "star_color": "#ffcc00",
         "tags": "Za mirnejšo kožo | Za urejeno prebavo | 15 aktivnih sestavin",
         "tag_color": "#b9a3dd",
@@ -614,7 +615,7 @@
       "settings": {
         "show_icon": true,
         "icon": "verified_user",
-        "heading": "<p>Ne zamudi — do −57 %</p>",
+        "heading": "<p>Ne zamudi — preizkusi brez tveganja</p>",
         "text": "<p>Podpri pasje črevesje s 15 aktivnimi sestavinami v treh smereh. Preizkusi brez tveganja 90 dni: če ne opaziš razlike, nam piši in denar ti vrnemo, tudi če je embalaža že odprta.</p>",
         "cta_label": "NAROČI ZDAJ",
         "cta_url": "#offer",
